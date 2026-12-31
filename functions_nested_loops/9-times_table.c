@@ -1,14 +1,45 @@
-if (col < 9)
-{
-	_putchar(',');
-	_putchar(' ');
+#include "main.h"
 
-	if (result < 10)
-	{
-		_putchar(' ');
-	}
-}
-else
+/**
+ * times_table - prints the 9 times table
+ *
+ * Return: Nothing
+ */
+void times_table(void)
 {
-	_putchar('\n');
+	int row;
+	int col;
+	int result;
+
+	for (row = 0; row <= 9; row++)
+	{
+		for (col = 0; col <= 9; col++)
+		{
+			result = row * col;
+
+			if (result < 10)
+			{
+				_putchar(result + '0');
+			}
+			else
+			{
+				_putchar(result / 10 + '0');
+				_putchar(result % 10 + '0');
+			}
+
+			if (col < 9)
+			{
+				_putchar(',');
+				_putchar(' ');
+				if (result < 10)
+				{
+					_putchar(' ');
+				}
+			}
+			else
+			{
+				_putchar('\n');
+			}
+		}
+	}
 }
